@@ -118,6 +118,17 @@ a.zoom { display: block; cursor: zoom-in; }
 .fig-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 14px; margin: 0 0 8px; }
 .fig-tools .hint { font: 13px var(--f-body); color: var(--muted); }
 
+/* the overview video under the title box, with its chapter links */
+figure.video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #fafafa; border: 1px solid var(--rule); border-radius: 8px; }
+ol.chapters { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; row-gap: 2px; }
+ol.chapters li:not(.ch-lab):not(:last-child)::after { content: "·"; margin: 0 7px; color: var(--rule-2); }
+ol.chapters .ch-lab { margin-right: 7px; }
+ol.chapters button { font: inherit; color: var(--accent-ink); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+ol.chapters button:hover { text-decoration: underline; text-underline-offset: 2px; }
+ol.chapters button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+ol.chapters .ch-t { color: var(--muted); font-variant-numeric: tabular-nums; }
+html:not(.js) ol.chapters { display: none; }
+
 /* segmented controls and tabs */
 .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--rule-2); border-radius: 7px; overflow: hidden; background: var(--surface); }
 .seg button { font: 500 13px/1 var(--f-body); background: var(--surface); color: var(--ink-2); border: 0; border-right: 1px solid var(--rule-2); padding: 8px 12px; cursor: pointer; }
@@ -314,6 +325,7 @@ table.bits td:first-child { font-weight: 700; vertical-align: middle; font-size:
   <div class="toc-title">Contents</div>
   <ol>
     <li><a href="#top">Title and summary</a></li>
+    <li><a href="#video">Video</a></li>
     <li><a href="#losses">What gets lost</a></li>
     <li><a href="#glance">At a glance</a></li>
     <li><a href="#question">The question</a></li>
@@ -336,7 +348,7 @@ table.bits td:first-child { font-weight: 700; vertical-align: middle; font-size:
   <p class="tb-abstract">A neural video representation (NVR) stores a video as the weights of a small network. These methods are usually judged by their average quality over a dataset, which hides how differently single videos turn out. We train three of them on each of 47 videos and ask what it is about a video that makes it hard to reconstruct. Quality tends to fall as motion grows, and each architecture loses different things. A few cheap measurements of the source predict temporal error on a dataset the predictor has never seen, though not exact PSNR, and they are enough to save storage by choosing the model for each video.</p>
   <div class="tb-links">
     <span class="lnk soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h8.5L19 7.3v13.9H6z"/><path d="M14.2 3v4.6H19M9 12h7M9 15.5h7"/></svg>Paper <small>soon</small></span>
-    <span class="lnk soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10.2 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>Video <small>soon</small></span>
+    <a class="lnk" href="#video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10.2 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>Video <small>9 min</small></a>
     <a class="lnk dark" href="#motion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 3.5V20h16.5"/><g fill="currentColor" stroke="none"><circle cx="8.6" cy="8" r="1.7"/><circle cx="12.4" cy="11.4" r="1.7"/><circle cx="16.2" cy="12.6" r="1.7"/><circle cx="18.6" cy="16.4" r="1.7"/></g></svg>Explore the 47 videos</a>
     <a class="lnk" href="#cite"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 12.5C4 8.6 6.1 6.2 9.6 5.5l.5 1.9C8.300 8 7.400 9.100 7.300 10.600H10.300V17H4zM13.500 12.500c0-3.900 2.100-6.300 5.600-7l.5 1.900c-1.800.6-2.700 1.700-2.800 3.200h3V17h-6.300z"/></svg>Cite</a>
   </div>
@@ -348,6 +360,18 @@ table.bits td:first-child { font-weight: 700; vertical-align: middle; font-size:
     </dl>
   </div>
 </header>
+
+<!-- ======================================================================= Video -->
+<figure class="video" id="video">
+  <video id="overview" controls preload="none" playsinline poster="media/content-matters-video-poster.jpg" width="1920" height="1080">
+    <source src="media/content-matters-video.mp4" type="video/mp4">
+    <track kind="captions" src="media/content-matters-video.vtt" srclang="en" label="English">
+    <a href="media/content-matters-video.mp4">Download the video (MP4)</a>
+  </video>
+  <figcaption><b>Video.</b> The paper in under nine minutes, narrated. Captions can be turned on in the player. <a href="media/content-matters-video.mp4" download>Download the video</a> (MP4, 47 MB).
+    <ol class="chapters" aria-label="Video chapters"><li class="ch-lab" aria-hidden="true">Jump to:</li><li><button type="button" data-t="0"><span class="ch-t">0:00</span> Title</button></li><li><button type="button" data-t="8"><span class="ch-t">0:08</span> A video as a network</button></li><li><button type="button" data-t="38"><span class="ch-t">0:38</span> The average hides the video</button></li><li><button type="button" data-t="82"><span class="ch-t">1:22</span> The study</button></li><li><button type="button" data-t="134"><span class="ch-t">2:14</span> What counts as a finding</button></li><li><button type="button" data-t="169"><span class="ch-t">2:49</span> Motion</button></li><li><button type="button" data-t="213"><span class="ch-t">3:33</span> Not only motion</button></li><li><button type="button" data-t="252"><span class="ch-t">4:12</span> Knowing before training</button></li><li><button type="button" data-t="293"><span class="ch-t">4:53</span> Choosing the model</button></li><li><button type="button" data-t="350"><span class="ch-t">5:50</span> Against x265</button></li><li><button type="button" data-t="404"><span class="ch-t">6:44</span> What viewers say</button></li><li><button type="button" data-t="452"><span class="ch-t">7:32</span> Bits per weight</button></li><li><button type="button" data-t="488"><span class="ch-t">8:08</span> Content matters</button></li></ol>
+  </figcaption>
+</figure>
 
 <!-- ======================================================================= Figure 1 -->
 <section id="losses">
@@ -832,6 +856,18 @@ all.forEach(function (a) {
 var L = [].slice.call(document.querySelectorAll("nav.toc a[href^='#']")), T = L.map(function (a) { return $(a.getAttribute("href").slice(1)); }), tick = 0;
 function spy() { tick = 0; var k = 0; T.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < innerHeight * .3) k = i; }); if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) k = L.length - 1; L.forEach(function (a, i) { a.classList.toggle("on", i === k); if (i === k) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); }
 addEventListener("scroll", function () { if (!tick) tick = requestAnimationFrame(spy); }, { passive: true }); spy();
+
+// the overview video: a chapter link seeks to its time and plays
+var vid = $("overview");
+if (vid) [].forEach.call(document.querySelectorAll("ol.chapters button"), function (b) {
+  b.addEventListener("click", function () {
+    var t = +b.getAttribute("data-t");
+    if (vid.readyState >= 1) vid.currentTime = t;
+    else vid.addEventListener("loadedmetadata", function () { vid.currentTime = t; }, { once: true });
+    var p = vid.play();
+    if (p && p.catch) p.catch(function () { /* the player shows its own controls */ });
+  });
+});
 })();
 </script>
 <!-- Visitor map (tracking only, hidden from view) -->

@@ -1,0 +1,340 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.181
+A small neural network can store a whole video in its weights.
+
+00:00:03.785 --> 00:00:06.780
+How good the result looks depends on the video.
+
+00:00:08.130 --> 00:00:11.868
+A conventional codec stores a video as a coded sequence of frames.
+
+00:00:12.472 --> 00:00:18.623
+A neural video representation trains a small network on that one video, and stores the network instead.
+
+00:00:18.623 --> 00:00:22.327
+In NeRV, you put in a frame number, and the network paints that frame.
+
+00:00:22.930 --> 00:00:26.117
+HNeRV starts from a small embedding of the frame.
+
+00:00:26.117 --> 00:00:29.855
+So the network is the file, together with any embeddings.
+
+00:00:30.552 --> 00:00:38.823
+It has the same size for a calm scene and for a busy one, and the same budget can suit one video and fail another.
+
+00:00:38.823 --> 00:00:42.991
+These models are usually judged by their average quality over a set of videos.
+
+00:00:43.688 --> 00:00:48.797
+The common score is PSNR, in decibels, and higher is better.
+
+00:00:48.797 --> 00:00:51.142
+But one average covers very different videos.
+
+00:00:51.839 --> 00:01:02.250
+The same model, HNeRV, reaches forty-two point eight decibels on HoneyBee, a very calm video, and only thirty-one point eight on Jockey, which moves far more.
+
+00:01:02.250 --> 00:01:03.759
+The losses look different, too.
+
+00:01:04.270 --> 00:01:07.184
+Around a starting gate, fine texture is blurred away.
+
+00:01:07.881 --> 00:01:10.981
+Among moving leaves, detail is lost.
+
+00:01:11.417 --> 00:01:13.019
+So three questions follow.
+
+00:01:13.623 --> 00:01:16.363
+Which properties of a video explain the failures?
+
+00:01:17.059 --> 00:01:18.894
+Can we see them coming before training?
+
+00:01:19.498 --> 00:01:22.005
+And can that guide real decisions?
+
+00:01:22.280 --> 00:01:25.275
+The study trains three models on forty-seven videos:
+
+00:01:25.786 --> 00:01:31.150
+NeRV, HNeRV, and SNeRV, a design made for scalable video coding.
+
+00:01:31.847 --> 00:01:34.377
+That makes one hundred forty-one networks.
+
+00:01:34.377 --> 00:01:35.886
+The videos form two groups:
+
+00:01:36.490 --> 00:01:40.697
+UVG with Big Buck Bunny, and MCL-JCV.
+
+00:01:40.697 --> 00:01:43.599
+Thirteen measurements describe each original video:
+
+00:01:44.041 --> 00:01:47.024
+its brightness, detail, color and motion.
+
+00:01:47.721 --> 00:01:52.750
+Motion here means how much the picture changes, on average, from one frame to the next.
+
+00:01:52.750 --> 00:01:55.246
+Fourteen more describe each reconstruction:
+
+00:01:55.687 --> 00:02:02.410
+how close the frames are, how well changes over time are kept, and what happens to detail and color.
+
+00:02:02.850 --> 00:02:03.721
+One caution:
+
+00:02:04.162 --> 00:02:09.572
+the three networks differ in size, in training settings, and in how much of the frame they cover.
+
+00:02:10.083 --> 00:02:14.692
+So this compares complete systems, not the effect of each design alone.
+
+00:02:14.950 --> 00:02:22.717
+Every property, outcome, model and group together make one thousand ninety-two possible links, each one a rank correlation.
+
+00:02:23.158 --> 00:02:26.367
+Test that many, and some will look real by chance.
+
+00:02:26.367 --> 00:02:29.281
+So a link counts only if it passes four checks.
+
+00:02:30.094 --> 00:02:41.600
+It must survive a correction for testing thirteen properties at once, stay clear of zero when the videos are resampled, beat random shuffling, and keep its direction when any one video is left out.
+
+00:02:41.600 --> 00:02:43.446
+One hundred eighty-four links pass.
+
+00:02:43.957 --> 00:02:49.495
+And forty-seven relationships pass in both groups of videos, pointing the same way.
+
+00:02:49.693 --> 00:02:51.388
+The first suspect is motion.
+
+00:02:51.992 --> 00:02:56.540
+Sort the videos from calm to busy, and PSNR tends to fall.
+
+00:02:56.540 --> 00:03:07.317
+From the sixteen calmest videos to the sixteen busiest, the median drops by ten point one decibels for NeRV, eight for HNeRV, and four point nine for SNeRV.
+
+00:03:07.317 --> 00:03:14.713
+Across three models and two groups, the link between motion and PSNR passes in five of six cases.
+
+00:03:14.713 --> 00:03:21.133
+Temporal LPIPS, a perceptual error score, compares how the picture changes between frames.
+
+00:03:21.737 --> 00:03:24.320
+It grows with motion in all six.
+
+00:03:24.320 --> 00:03:28.105
+Optical flow, which estimates how far things move, agrees:
+
+00:03:28.709 --> 00:03:33.190
+more movement goes with a higher temporal LPIPS, in every case.
+
+00:03:33.580 --> 00:03:35.507
+But motion is not the whole story.
+
+00:03:35.890 --> 00:03:44.650
+On MCL-JCV, videos with more edges also come out worse for HNeRV and SNeRV, even after accounting for motion.
+
+00:03:44.650 --> 00:03:46.937
+And single videos fail in their own ways.
+
+00:03:47.634 --> 00:03:55.183
+On one of them, src06, HNeRV keeps less than four percent of the fine detail, and less than six percent of the color.
+
+00:03:55.183 --> 00:04:01.670
+On src25, a video rich in color, all three models make their largest color errors.
+
+00:04:01.670 --> 00:04:05.873
+And src10, the busiest video of all, splits the models:
+
+00:04:06.569 --> 00:04:12.026
+NeRV reaches twenty-three point one decibels, and SNeRV thirty-three point seven.
+
+00:04:12.273 --> 00:04:13.422
+Can we see this coming?
+
+00:04:13.864 --> 00:04:16.859
+The study takes four cheap measurements of the original video:
+
+00:04:17.370 --> 00:04:20.760
+motion, edges, fine detail and color.
+
+00:04:21.456 --> 00:04:24.823
+A simple linear model learns to predict quality from them.
+
+00:04:24.823 --> 00:04:26.681
+The real test is new material.
+
+00:04:26.890 --> 00:04:31.267
+So the predictor learns on one group of videos, and is tested on the other.
+
+00:04:31.267 --> 00:04:33.461
+For temporal LPIPS, it works.
+
+00:04:33.972 --> 00:04:42.122
+Trained on UVG and Big Buck Bunny, it explains seventy-one to seventy-eight percent of the variation on MCL-JCV.
+
+00:04:42.505 --> 00:04:45.617
+In the other direction, the result is uncertain.
+
+00:04:45.617 --> 00:04:53.512
+For PSNR, the same test can rank the videos from easy to hard, but it does not give reliable decibels.
+
+00:04:53.767 --> 00:04:56.263
+Even an imperfect prediction can save storage.
+
+00:04:56.960 --> 00:05:01.617
+HNeRV takes about half the space of SNeRV, at lower average quality.
+
+00:05:01.617 --> 00:05:02.987
+So the rule is careful:
+
+00:05:03.370 --> 00:05:09.268
+pick the smaller model only if its predicted quality, minus a safety margin, still clears the target.
+
+00:05:09.965 --> 00:05:12.287
+Otherwise, use SNeRV.
+
+00:05:12.287 --> 00:05:15.677
+Here, each video is predicted from the other forty-six.
+
+00:05:16.374 --> 00:05:25.017
+With a target of thirty-two decibels and no margin, the rule saves thirty-nine percent of the storage, but more than a quarter of the videos miss the target.
+
+00:05:25.017 --> 00:05:31.797
+With a cautious margin, it saves fourteen point one percent, and no more videos miss than with SNeRV everywhere.
+
+00:05:32.494 --> 00:05:36.447
+A perfect choice with no extra misses would save twenty-eight point two.
+
+00:05:36.447 --> 00:05:40.116
+At thirty-four decibels, that margin saves only three point two percent.
+
+00:05:40.441 --> 00:05:44.620
+A looser one saves seven point six, still with no extra misses.
+
+00:05:44.864 --> 00:05:46.861
+At thirty-six, both save nothing.
+
+00:05:47.105 --> 00:05:49.636
+This is a trade-off, not a guarantee.
+
+00:05:50.083 --> 00:05:53.125
+How do these networks compare with a conventional codec?
+
+00:05:53.821 --> 00:06:00.950
+The study encodes the same videos with x265, and compares quality at the same storage size.
+
+00:06:01.400 --> 00:06:03.989
+x265 usually wins.
+
+00:06:04.593 --> 00:06:10.300
+The median gap is three point three decibels for HNeRV, and zero point seven for SNeRV.
+
+00:06:10.300 --> 00:06:12.378
+But the gap depends on motion, too.
+
+00:06:13.075 --> 00:06:21.200
+HNeRV beats x265 on eight of forty-seven videos, and all eight are among the sixteen calmest.
+
+00:06:21.200 --> 00:06:24.544
+On HoneyBee, it leads by two point seven decibels.
+
+00:06:24.869 --> 00:06:28.700
+The busier the video, the further the networks tend to fall behind.
+
+00:06:28.700 --> 00:06:29.664
+One caveat:
+
+00:06:30.476 --> 00:06:37.024
+x265 files are entropy coded, a final lossless squeeze, and the networks here are not.
+
+00:06:37.837 --> 00:06:43.839
+If that made them thirty percent smaller, which is only an assumption, SNeRV would almost catch up.
+
+00:06:44.150 --> 00:06:45.369
+Then come the viewers.
+
+00:06:46.182 --> 00:06:52.010
+They rated eight videos, each as the original, x265, SNeRV and HNeRV.
+
+00:06:52.707 --> 00:06:55.946
+The ratings of twenty-eight people passed the screening.
+
+00:06:56.383 --> 00:06:58.554
+Five means as good as the original.
+
+00:06:59.367 --> 00:07:07.343
+x265 scores four point nine one, SNeRV four point five five, and HNeRV three point seven nine.
+
+00:07:08.039 --> 00:07:13.703
+And x265 used only HNeRV's size, which is smaller than SNeRV's.
+
+00:07:13.703 --> 00:07:15.688
+The ratings also test the metrics.
+
+00:07:16.385 --> 00:07:22.004
+VMAF, a perceptual score, follows the viewers with a correlation of zero point eight two.
+
+00:07:22.701 --> 00:07:26.540
+PSNR manages only zero point five.
+
+00:07:26.540 --> 00:07:32.531
+With only eight videos, it stays open whether viewers, too, see more damage when there is more motion.
+
+00:07:32.800 --> 00:07:35.981
+A network also shrinks if each weight is stored in fewer bits.
+
+00:07:36.678 --> 00:07:39.507
+How few are safe depends on the video as well.
+
+00:07:39.507 --> 00:07:42.688
+The limit is a loss of one decibel, for every video.
+
+00:07:43.292 --> 00:07:46.682
+On MCL-JCV, six bits are enough.
+
+00:07:47.286 --> 00:07:55.933
+On UVG and Big Buck Bunny, a few sensitive videos push SNeRV to eight bits, and a single one pushes HNeRV to twelve.
+
+00:07:55.933 --> 00:08:02.818
+Giving each video its own setting could save eighteen to twenty-six percent of the weight bits, compared with eight bits everywhere.
+
+00:08:03.259 --> 00:08:07.868
+But no predictor tested here could reliably find that setting from the content.
+
+00:08:08.950 --> 00:08:10.483
+So content matters.
+
+00:08:11.597 --> 00:08:17.200
+How well these networks store a video changes with its motion, its structure and its color.
+
+00:08:17.200 --> 00:08:18.837
+Calm video suits them best.
+
+00:08:19.441 --> 00:08:23.702
+x265 is still ahead overall, especially on busy video.
+
+00:08:24.150 --> 00:08:25.253
+Much stays open.
+
+00:08:26.205 --> 00:08:33.823
+The networks were not entropy coded, forty-seven videos are a limited sample, and the viewers watched online, on their own screens.
+
+00:08:33.823 --> 00:08:35.286
+But one lesson is clear:
+
+00:08:35.669 --> 00:08:37.352
+a single average is not enough.
+
+00:08:38.049 --> 00:08:42.693
+Judge neural video by its content, with metrics that come closer to what people see.

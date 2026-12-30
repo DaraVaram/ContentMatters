@@ -8,7 +8,7 @@ We train three neural video representations (NeRV, HNeRV and SNeRV) on each of 4
 
 ## The page
 
-One static file, `index.html`, with its images in `media/`. No build step: GitHub Pages serves the `main` branch as it is.
+One static file, `index.html`, with its images in `media/`. No build step: GitHub Pages serves the `main` branch as it is. The narrated video, its captions and its poster are in `media/` too.
 
 The numbers come from the paper and its result files. The motion of each video and its gap to x265 were read off the paper's figures. They reproduce the paper's motion tiers and its correlations with PSNR, VMAF and temporal LPIPS to within 0.006.
 
