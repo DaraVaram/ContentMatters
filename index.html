@@ -834,5 +834,9 @@ function spy() { tick = 0; var k = 0; T.forEach(function (t, i) { if (t && t.get
 addEventListener("scroll", function () { if (!tick) tick = requestAnimationFrame(spy); }, { passive: true }); spy();
 })();
 </script>
+<!-- Visitor map (tracking only, hidden from view) -->
+<div style="display:none;" aria-hidden="true">
+<script type="text/javascript" id="mapmyvisitors" src="https://visitormap.visitormap.workers.dev/map.js?d=n-Xz9AQ5YI1mbjTmP9nsuwut&cl=171221&co=0e0b13&ct=a79bbd&w=a"></script>
+</div>
 </body>
 </html>
